@@ -1,0 +1,6 @@
+{
+  "name": "Date Proposal",
+  "description": "An adorable and playful interactive date invitation with escaping buttons, custom step-by-step date planners, celebration animations, and a heartfelt confirmation card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safe Default deny-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidProposal(data) {
+      return data.keys().hasAll(['agreed', 'vibe', 'activities', 'foods', 'date', 'timeSlot', 'customLocation', 'specialRequests', 'ip', 'updatedAt'])
+        && data.keys().size() <= 12
+        && data.agreed is bool
+        && data.vibe is string
+        && data.activities is list
+        && data.foods is list
+        && data.date is string
+        && data.timeSlot is string
+        && data.customLocation is string
+        && data.specialRequests is string
+        && data.ip is string
+        && data.ip.size() <= 80
+        && data.updatedAt is string;
+    }
+
+    function isValidUserCustomization(data) {
+      return data.keys().hasAll(['ip', 'customVibes', 'customFoods', 'customTimes', 'customLocations', 'updatedAt'])
+        && data.keys().size() <= 8
+        && data.ip is string
+        && data.ip.size() <= 80
+        && data.customVibes is list
+        && data.customFoods is list
+        && data.customTimes is list
+        && data.customLocations is list
+        && data.updatedAt is string;
+    }
+
+    // Proposals collection
+    match /proposals/{proposalId} {
+      allow read: if true;
+      allow write: if isValidId(proposalId) && isValidProposal(incoming());
+    }
+
+    // User customizations collection
+    match /user_customizations/{customizationId} {
+      allow read: if true;
+      allow write: if isValidId(customizationId) && isValidUserCustomization(incoming());
+    }
+  }
+}

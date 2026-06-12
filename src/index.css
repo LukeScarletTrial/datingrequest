@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-handwritten: "Caveat", cursive;
+}
+
+@layer utilities {
+  /* Cute blinking and pulse effects */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Vibrant Palette Radial Gradient Background */
+  .bg-vibrant-gradient {
+    background: radial-gradient(circle at top left, #FFD1DC 0%, #FFF5F7 50%, #FFE4E1 100%);
+  }
+
+  /* Vibrant Theme Shadows & Radii */
+  .vibrant-card-shadow {
+    box-shadow: 0 25px 50px -12px rgba(255, 105, 180, 0.25);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+

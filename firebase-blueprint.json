@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "Proposal": {
+      "title": "Date Proposal State",
+      "description": "The custom choices, date, time, and lock-in state of the date proposal.",
+      "type": "object",
+      "properties": {
+        "agreed": {
+          "type": "boolean",
+          "description": "Has the user accepted the proposal?"
+        },
+        "vibe": {
+          "type": "string",
+          "description": "Selected vibe/design template ID"
+        },
+        "foods": {
+          "type": "array",
+          "description": "List of selected foods/drinks IDs"
+        },
+        "date": {
+          "type": "string",
+          "description": "The chosen date string"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Selected time slot value"
+        },
+        "customLocation": {
+          "type": "string",
+          "description": "Custom typed location name"
+        },
+        "specialRequests": {
+          "type": "string",
+          "description": "Special rules, requests, or outfits specified by the user"
+        },
+        "ip": {
+          "type": "string",
+          "description": "The public IP address of the user"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the proposal was last updated"
+        }
+      },
+      "required": ["agreed", "vibe", "foods", "date", "timeSlot", "customLocation", "specialRequests", "ip", "updatedAt"]
+    },
+    "UserCustomization": {
+      "title": "User Custom Elements List",
+      "description": "A collection of user-invented vibes, dishes, timeslots, and locations that populate their options list.",
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "description": "The public IP address of the user"
+        },
+        "customVibes": {
+          "type": "array",
+          "description": "List of user-defined vibes with id, label, emoji, description, and color"
+        },
+        "customFoods": {
+          "type": "array",
+          "description": "List of user-defined foods with id, label, emoji, and color"
+        },
+        "customTimes": {
+          "type": "array",
+          "description": "List of user-defined times-slots with value, label, emoji"
+        },
+        "customLocations": {
+          "type": "array",
+          "description": "List of user-created locations"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When custom options list was last updated"
+        }
+      },
+      "required": ["ip", "customVibes", "customFoods", "customTimes", "customLocations", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/proposals/{proposalId}": {
+      "schema": "Proposal",
+      "description": "Proposal doc indexed by sanitized client public details/IP or session ID"
+    },
+    "/user_customizations/{customizationId}": {
+      "schema": "UserCustomization",
+      "description": "Customized lists of options defined by the client based on IP/session ID"
+    }
+  }
+}
